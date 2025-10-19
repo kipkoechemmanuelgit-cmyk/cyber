@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calen Cyber — Pricing</title>
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    body{margin:0;font-family:Poppins;background:linear-gradient(135deg,#0b3d2e,#0f6b25);color:#fff}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px}
+    header{display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(255,255,255,0.02);border-radius:10px}
+    table{width:100%;border-collapse:collapse;margin-top:18px}
+    th,td{padding:12px;border:1px solid rgba(255,255,255,0.12);text-align:left}
+    th{background:rgba(255,255,255,0.04)}
+    @media(max-width:700px){table,thead,tbody,th,td,tr{display:block}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><div><strong>Calen Cyber</strong> — Pricing</div><nav><a href="index.html" style="color:#fff">Home</a></nav></header>
+    <main>
+      <h1 style="margin-top:16px">Service Pricing</h1>
+      <table aria-describedby="pricing">
+        <thead><tr><th>Service</th><th>Price (KES)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Photocopy (per page)</td><td>5</td><td>Black & white A4</td></tr>
+          <tr><td>Document Printing (B/W)</td><td>10</td><td>A4 per page</td></tr>
+          <tr><td>Colour Printing (A4)</td><td>50</td><td>High quality</td></tr>
+          <tr><td>Scanning to Email/USB</td><td>20</td><td>Per document</td></tr>
+          <tr><td>Lamination</td><td>50+</td><td>Varies by size</td></tr>
+          <tr><td>Typing / CV Creation</td><td>From 200</td><td>Depends on length</td></tr>
+          <tr><td>eCitizen / Online application help</td><td>From 100</td><td>Service dependent</td></tr>
+          <tr><td>KRA PIN Assistance</td><td>200</td><td>Includes printing</td></tr>
+          <tr><td>Passport Photo</td><td>150</td><td>Digital and printed</td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer style="margin-top:18px;padding:12px;background:rgba(255,255,255,0.02);border-radius:10px;text-align:center">© <span id="yr">2025</span> Calen Cyber</footer>
+  </div>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Calen Cyber",
+  "short_name": "CalenCyber",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0b3d2e",
+  "theme_color": "#0f5c1f",
+  "description": "Calen Cyber - online applications, printing, scanning and more (Karapsigirai, Bomet County)",
+  "orientation": "portrait"
+}
