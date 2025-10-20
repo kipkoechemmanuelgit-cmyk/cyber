@@ -1,84 +1,33 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Calen Cyber — Contact</title>
-  <link rel="manifest" href="/manifest.json">
-  <style>
-    body{margin:0;font-family:Poppins;background:linear-gradient(135deg,#0b3d2e,#0f6b25);color:#fff}
-    .wrap{max-width:1100px;margin:0 auto;padding:18px}
-    header{display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(255,255,255,0.02);border-radius:10px}
-    .content{display:grid;grid-template-columns:1fr 360px;gap:14px;margin-top:18px}
-    .card{background:#fff;color:#083210;padding:14px;border-radius:10px}
-    .map{border-radius:10px;overflow:hidden}
-    form{display:grid;gap:8px}
-    input,textarea{padding:10px;border-radius:8px;border:1px solid #ddd;width:100%}
-    .btn{background:#2f8f2f;color:#fff;padding:10px 12px;border-radius:8px;text-decoration:none;border:none}
-    @media(max-width:900px){.content{grid-template-columns:1fr}}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Calen Cyber</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="wrap">
-    <header><div><strong>Calen Cyber</strong> — Contact</div><nav><a href="index.html" style="color:#fff">Home</a></nav></header>
+  <header class="navbar">
+    <div class="logo">C</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
 
-    <main class="content">
-      <div>
-        <h1>Contact Us</h1>
-        <p>Visit or reach out by phone or WhatsApp.</p>
+  <section class="section contact-section">
+    <h2>Contact Us</h2>
+    <p><strong>Location:</strong> Karapsigirai Centre, Bomet County</p>
+    <p><strong>Phone:</strong> <a href="tel:+254718105284">0718 105 284</a></p>
+    <p><strong>Email:</strong> <a href="mailto:caliphbet@gmail.com">caliphbet@gmail.com</a></p>
+    <p><strong>WhatsApp (Cyber Services):</strong> <a href="https://wa.me/254718105284">Chat on WhatsApp</a></p>
+    <p><strong>Web Development WhatsApp:</strong> <a href="https://wa.me/254117702463">KOECHII'S TECH ARENA</a></p>
+  </section>
 
-        <h3>Contact details</h3>
-        <p><strong>Phone:</strong> <a href="tel:+254718105284">0718 105 284</a></p>
-        <p><strong>WhatsApp:</strong> <a href="https://wa.me/254718105284">+254718105284</a></p>
-        <p><strong>Email:</strong> <a href="mailto:caliphbet@gmail.com">caliphbet@gmail.com</a></p>
-
-        <h3>Send us a message</h3>
-        <form onsubmit="sendMail(event)">
-          <input id="name" name="name" required placeholder="Your name" />
-          <input id="contact" name="contact" required placeholder="Phone or Email" />
-          <textarea id="message" name="message" rows="5" required placeholder="Message"></textarea>
-          <button class="btn" type="submit">Open Email App (Send)</button>
-        </form>
-      </div>
-
-      <aside>
-        <div class="card">
-          <h3>Find us</h3>
-          <p>Karapsigirai Centre, Bomet County</p>
-          <div class="map">
-            <iframe width="100%" height="260" frameborder="0" style="border:0"
-              src="https://www.google.com/maps?q=Karapsigirai%20Bomet%20County%20Kenya&output=embed" allowfullscreen></iframe>
-          </div>
-          <p style="margin-top:8px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Karapsigirai+Bomet+County+Kenya" target="_blank">Get Directions</a></p>
-        </div>
-
-        <div style="height:12px"></div>
-
-        <div class="card">
-          <h3>Developer</h3>
-          <p><strong>KOECHII'S TECH ARENA</strong></p>
-          <p><a href="mailto:kipkoechryan@gmail.com">kipkoechryan@gmail.com</a></p>
-          <p><a href="https://wa.me/254117702463">+254117702463 (WhatsApp)</a></p>
-        </div>
-      </aside>
-    </main>
-
-    <footer style="margin-top:18px;padding:10px;background:rgba(255,255,255,0.02);border-radius:8px;text-align:center">
-      © <span id="y">2025</span> Calen Cyber
-    </footer>
-  </div>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-    function sendMail(e){
-      e.preventDefault();
-      const name = encodeURIComponent(document.getElementById('name').value);
-      const contact = encodeURIComponent(document.getElementById('contact').value);
-      const msg = encodeURIComponent(document.getElementById('message').value);
-      const subject = encodeURIComponent('Calen Cyber enquiry from ' + name);
-      const body = ${msg}%0D%0A%0D%0AContact: ${contact};
-      window.location.href = mailto:caliphbet@gmail.com?cc=kipkoechryan@gmail.com&subject=${subject}&body=${body};
-      setTimeout(()=>alert('Your mail client should open — complete and send the message.'),300);
-    }
-  </script>
+  <footer>
+    <p>© 2025 Calen Cyber | Built by KOECHII'S TECH ARENA</p>
+  </footer>
 </body>
 </html>

@@ -4,131 +4,214 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Calen Cyber — Home</title>
-  <meta name="description" content="Calen Cyber - Karapsigirai Centre, Bomet County. Online applications, printing, scanning, KRA help, CV services." />
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#0f5c1f" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg1:#0b3d2e; --bg2:#0f6b25; --accent:#fff; --muted:rgba(255,255,255,0.9);
-      --card-bg: rgba(255,255,255,0.03);
-      --card-border: rgba(255,255,255,0.06);
-      --maxw:1100px; --radius:12px; --shadow:0 12px 36px rgba(0,0,0,0.22);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--accent);
-      background: linear-gradient(135deg,var(--bg1) 0%, var(--bg2) 70%);
-      -webkit-font-smoothing:antialiased;min-height:100vh;}
-    .wrap{max-width:var(--maxw);margin:0 auto;padding:18px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:10px;background:var(--card-bg);box-shadow:var(--shadow);position:sticky;top:12px;z-index:60}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{width:56px;height:56px;border-radius:10px;background:#fff;color:var(--bg2);display:grid;place-items:center;font-weight:800}
-    nav a{color:var(--accent);text-decoration:none;margin:0 8px;font-weight:600}
-    .btn{background:#fff;color:var(--bg2);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700}
-    .hero{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px;align-items:start}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:18px;border-radius:12px;border:1px solid var(--card-border);box-shadow:var(--shadow)}
-    h1{margin:0;font-size:1.6rem}
-    p.lead{margin:12px 0 18px;color:var(--muted)}
-    .cta-row{display:flex;gap:10px;flex-wrap:wrap}
-    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-    .service{background:#fff;color:#083210;border-radius:10px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
-    footer{margin-top:20px;padding:12px;border-radius:10px;background:var(--card-bg);text-align:center}
-    .floating{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:100}
-    .float-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:800}
-    .float-call{background:#fff;color:#083210}
-    .float-wa{background:#25D366;color:#063B18}
-    /* responsive */
-    @media (max-width:1000px){
-      .hero{grid-template-columns:1fr}
-      .services-grid{grid-template-columns:repeat(2,1fr)}
-      nav{display:none}
-    }
-    @media (max-width:640px){
-      .services-grid{grid-template-columns:1fr}
-      .logo{width:44px;height:44px}
-    }
-  </style>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#061425"/>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- SEO -->
+  <meta name="description" content="Calen Cyber - Karapsigirai Centre, Bomet County. Online applications, printing, scanning, KRA, CV services.">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="logo" aria-hidden>CC</div>
-        <div>
-          <h1>Calen Cyber</h1>
-          <div style="font-size:0.9rem;color:var(--muted)">Karapsigirai Centre · Bomet County</div>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo" aria-hidden> C </span>
+      <div class="brand-text">
+        <strong>Calen Cyber</strong>
+        <small>Karapsigirai Centre · Bomet County</small>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn ghost" href="tel:+254718105284">Call</a>
+      <a class="btn" href="https://wa.me/254718105284" target="_blank" rel="noopener">WhatsApp</a>
+      <button id="installBtn" class="install-btn" aria-hidden>Install App</button>
+      <button class="hamburger" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile nav (hidden on desktop) -->
+  <div id="mobileNav" class="mobile-nav" aria-hidden>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Fast · Reliable · Local</h1>
+        <p class="lead">Calen Cyber — your friendly cyber café in Karapsigirai. We handle online applications (eCitizen, HELB, KRA), printing, scanning, passport photos and CV services.</p>
+
+        <div class="hero-cta">
+          <a class="btn primary" href="services.html">See Services</a>
+          <a class="btn" href="tel:+254718105284">Call 0718 105 284</a>
+          <a class="btn ghost" href="https://wa.me/254718105284" target="_blank">WhatsApp</a>
+        </div>
+
+        <div class="quick-stats">
+          <div><strong>Years</strong><span>3+</span></div>
+          <div><strong>Avg. Turnaround</strong><span>15–30 min</span></div>
+          <div><strong>Satisfaction</strong><span>4.8/5</span></div>
         </div>
       </div>
 
-      <nav aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a class="btn" href="tel:+254718105284">Call 0718 105 284</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
+      <div class="hero-cards">
         <div class="card">
-          <h1>Fast • Friendly • Professional Cyber Services</h1>
-          <p class="lead">Calen Cyber provides reliable online application help, document printing, scanning, KRA services, CV writing and more. We’re based at Karapsigirai Centre — come visit or contact us via WhatsApp.</p>
-
-          <div class="cta-row">
-            <a class="btn" href="tel:+254718105284">Call Now</a>
-            <a class="btn" href="https://wa.me/254718105284" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn" href="services.html">See Services</a>
-          </div>
-
-          <div style="margin-top:16px"><strong>Hours:</strong> Mon–Fri 08:00–18:00 · Sat 09:00–17:00 · Sun Closed</div>
-
-          <section style="margin-top:18px">
-            <h3 style="margin:0 0 8px">Quick Services</h3>
-            <div class="services-grid" role="list">
-              <div class="service">Online Applications (eCitizen, HELB)</div>
-              <div class="service">Printing & Scanning</div>
-              <div class="service">KRA PIN Assistance</div>
-              <div class="service">Typing & CVs</div>
-              <div class="service">Passport Photos</div>
-              <div class="service">Lamination & Binding</div>
-            </div>
-          </section>
+          <h3>eCitizen Help</h3>
+          <p>Passport, county services, application filing — we do submission and tracking.</p>
+          <a class="btn small" href="https://wa.me/254718105284?text=I%20need%20eCitizen%20help" target="_blank">Get Help</a>
         </div>
+        <div class="card">
+          <h3>Printing & Scanning</h3>
+          <p>Black & white and colour printing, laminating, binding, scanning to email/USB.</p>
+          <a class="btn small" href="contact.html">Order Print</a>
+        </div>
+      </div>
+    </section>
 
-        <aside class="card" aria-label="Quick info">
-          <h3 style="margin-top:0">Contact & Quick Info</h3>
-          <p style="margin:6px 0"><strong>Phone:</strong> <a href="tel:+254718105284" style="color:var(--muted)">0718 105 284</a></p>
-          <p style="margin:6px 0"><strong>WhatsApp:</strong> <a href="https://wa.me/254718105284" style="color:var(--muted)">+254718105284</a></p>
-          <p style="margin:6px 0"><strong>Email:</strong> <a href="mailto:caliphbet@gmail.com" style="color:var(--muted)">caliphbet@gmail.com</a></p>
-
-          <div style="height:12px"></div>
-          <div style="font-size:0.95rem;color:#083210;background:#fff;padding:10px;border-radius:8px;">
-            <strong>Developer</strong><br>
-            KOECHII'S TECH ARENA<br>
-            <a href="developer.html" style="color:var(--bg2)">Web Development & Support</a>
+    <!-- Services preview -->
+    <section class="section services-preview">
+      <h2>Popular Services</h2>
+      <div class="grid">
+        <article class="service-card">
+          <h3>eCitizen & Government</h3>
+          <p>Assist with HELB, passport applications, county forms and more.</p>
+          <div class="card-actions">
+            <a class="btn tiny" href="services.html">Details</a>
+            <a class="btn tiny ghost" href="https://wa.me/254718105284">Request</a>
           </div>
-        </aside>
-      </section>
-    </main>
+        </article>
 
-    <footer>
-      <div>© <span id="year"></span> Calen Cyber • Karapsigirai, Bomet</div>
-      <div style="font-size:0.85rem;margin-top:6px">Built by <a href="developer.html" style="color:var(--muted)">KOECHII'S TECH ARENA</a></div>
-    </footer>
+        <article class="service-card">
+          <h3>KRA & Tax</h3>
+          <p>KRA PIN registration and basic guidance for returns.</p>
+          <div class="card-actions">
+            <a class="btn tiny" href="services.html">Details</a>
+            <a class="btn tiny ghost" href="https://wa.me/254718105284?text=KRA%20support">Request</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <h3>Printing & Photos</h3>
+          <p>High-quality passport photos, colour printing and binding.</p>
+          <div class="card-actions">
+            <a class="btn tiny" href="pricing.html">Pricing</a>
+            <a class="btn tiny ghost" href="contact.html">Visit</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why choose us -->
+    <section class="section why">
+      <h2>Why Choose Calen Cyber?</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>Local & Trusted</h3>
+          <p>We are part of the Karapsigirai community and value long-term trust.</p>
+        </div>
+        <div class="feature">
+          <h3>Affordable Pricing</h3>
+          <p>Transparent prices with no hidden fees — see our pricing page.</p>
+        </div>
+        <div class="feature">
+          <h3>Fast Turnaround</h3>
+          <p>Most services completed while you wait or within a short time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing teaser -->
+    <section class="section pricing-teaser">
+      <h2>Quick Pricing</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h4>Photocopy (A4)</h4>
+          <p class="price">KES 5 / page</p>
+        </div>
+        <div class="price-card">
+          <h4>B/W Printing</h4>
+          <p class="price">KES 10 / page</p>
+        </div>
+        <div class="price-card">
+          <h4>Colour Printing</h4>
+          <p class="price">KES 50 / page</p>
+        </div>
+        <div class="price-card">
+          <h4>Passport Photo</h4>
+          <p class="price">KES 150</p>
+        </div>
+      </div>
+      <a class="btn" href="pricing.html">See Full Pricing</a>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+      <h2>What Customers Say</h2>
+      <div class="testimonial-grid">
+        <blockquote class="testimonial">
+          “Fast and friendly service — they helped me submit my HELB application.”<cite>— Mary K.</cite>
+        </blockquote>
+        <blockquote class="testimonial">
+          “Great prices for printing and the passport photos were perfect.”<cite>— James O.</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq">
+      <h2>Frequently Asked Questions</h2>
+      <details><summary>Do you help with KRA PIN?</summary><p>Yes — we assist with KRA PIN registration and printouts.</p></details>
+      <details><summary>Do you accept mobile money?</summary><p>Yes — M-Pesa payments are accepted.</p></details>
+      <details><summary>What are your opening hours?</summary><p>Mon–Fri 08:00–18:00, Sat 09:00–17:00, Sun Closed.</p></details>
+    </section>
+
+    <!-- Call to action -->
+    <section class="section cta-large">
+      <div class="cta-inner">
+        <h3>Ready to get digital tasks done quickly?</h3>
+        <p>Send details via WhatsApp or visit us at Karapsigirai Centre.</p>
+        <div class="cta-actions">
+          <a class="btn primary" href="https://wa.me/254718105284">Message on WhatsApp</a>
+          <a class="btn" href="contact.html">Get Directions</a>
+          <a class="btn ghost" href="tel:+254718105284">Call Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Calen Cyber</strong> — Karapsigirai Centre, Bomet County
+    </div>
+    <div class="footer-actions">
+      <a href="mailto:caliphbet@gmail.com">caliphbet@gmail.com</a>
+      <a href="https://wa.me/254117702463">Developer WhatsApp</a>
+    </div>
+    <div class="copyright">© <span id="year"></span> Calen Cyber · Built by KOECHII'S TECH ARENA</div>
+  </footer>
+
+  <!-- Floating quick actions -->
+  <div class="floating-cta" aria-hidden>
+    <a class="fab call" href="tel:+254718105284" title="Call">📞</a>
+    <a class="fab wa" href="https://wa.me/254718105284" title="WhatsApp">💬</a>
   </div>
 
-  <div class="floating" aria-hidden>
-    <a class="float-btn float-call" href="tel:+254718105284">📞 Call</a>
-    <a class="float-btn float-wa" href="https://wa.me/254718105284" target="_blank" rel="noopener">💬 WhatsApp</a>
-  </div>
-
+  <script src="app.js" defer></script>
   <script>
-    // register service worker (already linked in head too)
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js').catch(()=>{ /* ignore */ });
-    }
+    // insert year
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
